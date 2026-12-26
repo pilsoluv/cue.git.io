@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="방학 달력">
+<title>친구 방학 달력</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+</head><body>
+<iframe id="app" title="친구 방학 달력" allow="clipboard-write"></iframe>
+<script>
+(function(){
+  // 앱 주소 (배포 주소가 바뀌면 여기만 고쳐요)
+  var APP='https://script.google.com/macros/s/AKfycbyMT3kejgsU8kkvBmO4M0IwsTJxBYtvgUm0MbKpNyC47O17HLEpKuRuM8wCo6ok81hp/exec';
+  // 저장소 이름이 아이디.github.io 면 비워 두고, 다른 이름(예: jinju)이면 '/jinju' 처럼 넣어요
+  var REPO='';
+  var path=location.pathname;
+  if(REPO&&path.indexOf(REPO)===0)path=path.slice(REPO.length);
+  var seg=path.split('/').filter(Boolean),name='';
+  try{name=seg.length?decodeURIComponent(seg[seg.length-1]):''}catch(e){}
+  if(name==='index.html'||name==='404.html')name='';
+  try{if(!name)name=localStorage.getItem('me')||''}catch(e){}
+  var home=location.origin+REPO+'/';
+  function go(n){try{history.replaceState(null,'',REPO+'/'+encodeURIComponent(n))}catch(e){}}
+  if(name)go(name);
+  document.getElementById('app').src=APP+(name?'/'+encodeURIComponent(name):'')+'?home='+encodeURIComponent(home);
+  window.addEventListener('message',function(e){
+    var d=e.data;
+    if(!d||typeof d!=='object'||d.gg!=='me'||typeof d.name!=='string')return;
+    var n=d.name.slice(0,40);if(!n)return;
+    try{localStorage.setItem('me',n)}catch(x){}
+    go(n);
+  });
+})();
+</script>
+</body></html>
